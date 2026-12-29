@@ -1,1 +1,22 @@
-<p>ui-card works!</p>
+<div class="card">
+  <!-- Card Header -->
+  <div class="card-header">
+    <ng-content select="[card-header]">
+      <h3>Default Card Header</h3>
+    </ng-content>
+  </div>
+
+  <!-- Card Body -->
+  <div class="card-body">
+    <ng-content>
+      <p>Default Card Content</p>
+    </ng-content>
+  </div>
+
+  <!-- Card Footer -->
+  <div class="card-footer">
+    <ng-content select="[card-footer]">
+      <p>Default Footer</p>
+    </ng-content>
+  </div>
+</div>

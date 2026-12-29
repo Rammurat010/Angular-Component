@@ -1,13 +1,22 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+
+import { UiButtonComponent } from './shared/components/ui-button/ui-button.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+
+  imports: [UiButtonComponent],
+
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
 })
 export class AppComponent {
-  title = 'Components';
+  save() {
+    alert('Save Button Clicked!');
+  }
+
+  delete() {
+    alert('Delete Button Clicked!');
+  }
 }
