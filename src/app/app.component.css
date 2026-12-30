@@ -3,6 +3,20 @@ h1 {
   margin-bottom: 25px;
 }
 
-app-ui-button {
-  margin-right: 10px;
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-form label {
+  font-weight: 600;
+}
+
+.product-form input {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  width: 100%;
+  box-sizing: border-box;
 }
