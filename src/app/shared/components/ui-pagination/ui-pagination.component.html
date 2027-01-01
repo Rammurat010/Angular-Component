@@ -1,1 +1,6 @@
-<p>ui-pagination works!</p>
+<app-ui-pagination
+  [currentPage]="currentPage()"
+  [totalItems]="totalItems()"
+  [pageSize]="5"
+  (pageChange)="currentPage.set($event)"
+/>

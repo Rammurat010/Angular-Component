@@ -1,1 +1,5 @@
-<p>ui-dropdown works!</p>
+<app-ui-dropdown
+  [options]="['Electronics', 'Furniture', 'Clothing']"
+  [value]="selectedCategory()"
+  (valueChange)="selectedCategory.set($event)"
+/>

@@ -1,1 +1,8 @@
-<p>confirm-dialog works!</p>
+<app-confirm-dialog
+  [open]="showConfirm()"
+  title="Delete Product"
+  (confirmed)="deleteProduct()"
+  (cancel)="showConfirm.set(false)"
+>
+  Are you sure you want to delete this product?
+</app-confirm-dialog>
