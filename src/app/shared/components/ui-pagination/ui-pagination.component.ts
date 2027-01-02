@@ -3,56 +3,44 @@ import { Component, input, output, computed } from '@angular/core';
 @Component({
   selector: 'app-ui-pagination',
   standalone: true,
-  template: `
-    <div class="pagination">
-      <button
-        [disabled]="currentPage() <= 1"
-        (click)="pageChange.emit(currentPage() - 1)"
-      >
-        Previous
-      </button>
-
-      <span>Page {{ currentPage() }} of {{ totalPages() }}</span>
-
-      <button
-        [disabled]="currentPage() >= totalPages()"
-        (click)="pageChange.emit(currentPage() + 1)"
-      >
-        Next
-      </button>
-    </div>
-  `,
-  styles: [
-    `
-      .pagination {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        margin: 20px 0;
-      }
-      button {
-        padding: 8px 15px;
-        cursor: pointer;
-        border: none;
-        background: #2563eb;
-        color: white;
-        border-radius: 5px;
-      }
-      button:disabled {
-        background: #94a3b8;
-        cursor: not-allowed;
-      }
-    `,
-  ],
+  templateUrl: './ui-pagination.component.html',
+  styleUrl: './ui-pagination.component.css',
 })
 export class UiPaginationComponent {
+  // Current selected page
   currentPage = input(1);
+
+  // Total records
   totalItems = input(0);
+
+  // Records per page
   pageSize = input(5);
 
+  // Send selected page to parent
   pageChange = output<number>();
 
-  totalPages = computed(() =>
-    Math.max(1, Math.ceil(this.totalItems() / this.pageSize())),
-  );
+  // Calculate total pages
+  totalPages = computed(() => {
+    const size = this.pageSize();
+
+    if (size <= 0) {
+      return 1;
+    }
+
+    return Math.max(1, Math.ceil(this.totalItems() / size));
+  });
+
+  // Previous page
+  previousPage() {
+    if (this.currentPage() > 1) {
+      this.pageChange.emit(this.currentPage() - 1);
+    }
+  }
+
+  // Next page
+  nextPage() {
+    if (this.currentPage() < this.totalPages()) {
+      this.pageChange.emit(this.currentPage() + 1);
+    }
+  }
 }

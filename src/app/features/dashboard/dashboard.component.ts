@@ -10,6 +10,7 @@ import { UiAccordionComponent } from '../../shared/components/ui-accordion/ui-ac
 import { UiTabsComponent } from '../../shared/components/ui-tabs/ui-tabs.component';
 import { UiDropdownComponent } from '../../shared/components/ui-dropdown/ui-dropdown.component';
 import { UiPaginationComponent } from '../../shared/components/ui-pagination/ui-pagination.component';
+
 import {
   DataTableComponent,
   TableColumn,
@@ -26,6 +27,7 @@ interface Product {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
+
   imports: [
     UiButtonComponent,
     UiCardComponent,
@@ -39,152 +41,23 @@ interface Product {
     UiPaginationComponent,
     DataTableComponent,
   ],
-  template: `
-    <div class="dashboard">
-      <!-- Page Header -->
-      <app-page-header
-        title="Product Management Dashboard"
-        subtitle="Manage your products from one place"
-      >
-        <app-ui-button (clicked)="showModal.set(true)">
-          Add Product
-        </app-ui-button>
-      </app-page-header>
 
-      <!-- Alerts -->
-      @if (successMessage()) {
-        <app-ui-alert type="success" (closed)="successMessage.set('')">
-          {{ successMessage() }}
-        </app-ui-alert>
-      }
-
-      <!-- Statistics Cards -->
-      <div class="cards">
-        <app-ui-card>
-          <div card-header><h3>Total Products</h3></div>
-          <h2>{{ products().length }}</h2>
-        </app-ui-card>
-
-        <app-ui-card>
-          <div card-header><h3>Total Quantity</h3></div>
-          <h2>{{ totalQuantity() }}</h2>
-        </app-ui-card>
-
-        <app-ui-card>
-          <div card-header><h3>Total Value</h3></div>
-          <h2>₹{{ totalValue() }}</h2>
-        </app-ui-card>
-      </div>
-
-      <!-- Product Table -->
-      <app-ui-card>
-        <div card-header>
-          <h2>Product List</h2>
-        </div>
-
-        <app-ui-dropdown
-          [options]="['All', 'Electronics', 'Furniture', 'Clothing']"
-          [value]="selectedCategory()"
-          (valueChange)="changeCategory($event)"
-        />
-
-        <app-data-table [columns]="columns" [data]="paginatedProducts()">
-          <div table-actions>
-            <app-ui-button variant="danger" (clicked)="showConfirm.set(true)">
-              Delete
-            </app-ui-button>
-          </div>
-        </app-data-table>
-
-        <app-ui-pagination
-          [currentPage]="currentPage()"
-          [totalItems]="filteredProducts().length"
-          [pageSize]="5"
-          (pageChange)="currentPage.set($event)"
-        />
-      </app-ui-card>
-
-      <!-- Modal -->
-      <app-ui-modal
-        [open]="showModal()"
-        title="Add New Product"
-        (close)="showModal.set(false)"
-      >
-        <form (submit)="addProduct($event)">
-          <label>Product Name</label>
-          <input name="name" required placeholder="Enter product name" />
-
-          <label>Category</label>
-          <select name="category">
-            <option>Electronics</option>
-            <option>Furniture</option>
-            <option>Clothing</option>
-          </select>
-
-          <label>Price</label>
-          <input name="price" type="number" min="0.01" step="0.01" required />
-
-          <label>Quantity</label>
-          <input name="quantity" type="number" min="0" required />
-
-          <div modal-footer>
-            <app-ui-button type="submit" variant="success">
-              Save Product
-            </app-ui-button>
-
-            <app-ui-button variant="secondary" (clicked)="showModal.set(false)">
-              Cancel
-            </app-ui-button>
-          </div>
-        </form>
-      </app-ui-modal>
-
-      <!-- Confirmation Dialog -->
-      <app-confirm-dialog
-        [open]="showConfirm()"
-        title="Delete Product"
-        (confirmed)="deleteProduct()"
-        (cancel)="showConfirm.set(false)"
-      >
-        Are you sure you want to delete the selected product?
-      </app-confirm-dialog>
-
-      <!-- Accordion -->
-      <app-ui-accordion title="Dashboard Information">
-        <p>This dashboard uses reusable Angular components.</p>
-        <p>Each component can be reused in different feature modules.</p>
-      </app-ui-accordion>
-
-      <!-- Tabs -->
-      <app-ui-tabs>
-        <div tab-overview>
-          <h3>Overview</h3>
-          <p>Welcome to your product dashboard.</p>
-        </div>
-
-        <div tab-details>
-          <h3>Product Details</h3>
-          <p>Total products: {{ products().length }}</p>
-        </div>
-
-        <div tab-settings>
-          <h3>Settings</h3>
-          <p>Dashboard configuration.</p>
-        </div>
-      </app-ui-tabs>
-    </div>
-  `,
+  templateUrl: './dashboard.component.html',
+  styleUrl: './dashboard.component.css',
 })
 export class DashboardComponent {
+  // Modal and confirmation state
   showModal = signal(false);
   showConfirm = signal(false);
 
+  // Alert message
   successMessage = signal('');
 
+  // Filter and pagination
   selectedCategory = signal('All');
-
   currentPage = signal(1);
 
+  // Product data
   products = signal<Product[]>([
     {
       id: 1,
@@ -200,9 +73,27 @@ export class DashboardComponent {
       price: 25000,
       quantity: 20,
     },
-    { id: 3, name: 'Chair', category: 'Furniture', price: 5000, quantity: 15 },
-    { id: 4, name: 'Table', category: 'Furniture', price: 8000, quantity: 8 },
-    { id: 5, name: 'Shirt', category: 'Clothing', price: 1000, quantity: 30 },
+    {
+      id: 3,
+      name: 'Chair',
+      category: 'Furniture',
+      price: 5000,
+      quantity: 15,
+    },
+    {
+      id: 4,
+      name: 'Table',
+      category: 'Furniture',
+      price: 8000,
+      quantity: 8,
+    },
+    {
+      id: 5,
+      name: 'Shirt',
+      category: 'Clothing',
+      price: 1000,
+      quantity: 30,
+    },
     {
       id: 6,
       name: 'Monitor',
@@ -212,6 +103,7 @@ export class DashboardComponent {
     },
   ]);
 
+  // Table columns
   columns: TableColumn[] = [
     { key: 'id', label: 'ID' },
     { key: 'name', label: 'Product Name' },
@@ -220,10 +112,12 @@ export class DashboardComponent {
     { key: 'quantity', label: 'Quantity' },
   ];
 
+  // Total quantity
   totalQuantity = computed(() =>
     this.products().reduce((sum, product) => sum + product.quantity, 0),
   );
 
+  // Total product value
   totalValue = computed(() =>
     this.products().reduce(
       (sum, product) => sum + product.price * product.quantity,
@@ -231,6 +125,7 @@ export class DashboardComponent {
     ),
   );
 
+  // Category filter
   filteredProducts = computed(() => {
     const category = this.selectedCategory();
 
@@ -239,43 +134,58 @@ export class DashboardComponent {
       : this.products().filter((product) => product.category === category);
   });
 
+  // Pagination
   paginatedProducts = computed(() => {
     const start = (this.currentPage() - 1) * 5;
 
     return this.filteredProducts().slice(start, start + 5);
   });
 
+  // Change category
   changeCategory(category: string) {
     this.selectedCategory.set(category);
+
     this.currentPage.set(1);
   }
 
+  // Add product
   addProduct(event: Event) {
     event.preventDefault();
 
     const form = event.target as HTMLFormElement;
+
     const formData = new FormData(form);
 
     const newProduct: Product = {
-      id: Math.max(0, ...this.products().map((p) => p.id)) + 1,
+      id: Math.max(0, ...this.products().map((product) => product.id)) + 1,
+
       name: String(formData.get('name') ?? ''),
+
       category: String(formData.get('category') ?? ''),
+
       price: Number(formData.get('price')),
+
       quantity: Number(formData.get('quantity')),
     };
 
     this.products.update((items) => [...items, newProduct]);
 
     this.showModal.set(false);
+
     this.successMessage.set('Product added successfully!');
+
     this.currentPage.set(Math.ceil(this.filteredProducts().length / 5));
+
+    form.reset();
   }
 
+  // Delete product
   deleteProduct() {
-    // Demo: delete the last product.
+    // Demo: delete the last product
     this.products.update((items) => items.slice(0, -1));
 
     this.showConfirm.set(false);
+
     this.successMessage.set('Product deleted successfully!');
   }
 }

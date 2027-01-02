@@ -1,6 +1,19 @@
-<app-ui-pagination
-  [currentPage]="currentPage()"
-  [totalItems]="totalItems()"
-  [pageSize]="5"
-  (pageChange)="currentPage.set($event)"
-/>
+<div class="pagination">
+  <button
+    type="button"
+    [disabled]="currentPage() <= 1"
+    (click)="previousPage()"
+  >
+    Previous
+  </button>
+
+  <span> Page {{ currentPage() }} of {{ totalPages() }} </span>
+
+  <button
+    type="button"
+    [disabled]="currentPage() >= totalPages()"
+    (click)="nextPage()"
+  >
+    Next
+  </button>
+</div>

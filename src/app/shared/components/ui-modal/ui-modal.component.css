@@ -1,54 +1,57 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.5);
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  padding: 20px;
   z-index: 1000;
+  padding: 20px;
 }
 
 .modal-container {
-  width: 100%;
+  max-width: 100%;
   background: white;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
   padding: 15px 20px;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #e2e8f0;
 }
 
-.modal-header h2 {
+.modal-header h3 {
   margin: 0;
   font-size: 20px;
 }
 
-.close-btn {
-  border: none;
-  background: transparent;
-  font-size: 28px;
-  cursor: pointer;
-}
-
 .modal-body {
   padding: 20px;
+  color: #334155;
 }
 
 .modal-footer {
+  padding: 15px 20px;
+  border-top: 1px solid #e2e8f0;
+
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+}
 
-  padding: 15px 20px;
-  border-top: 1px solid #ddd;
+.modal-footer button {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 5px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.modal-footer button:hover {
+  background: #1d4ed8;
 }

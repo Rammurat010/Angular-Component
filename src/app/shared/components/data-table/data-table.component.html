@@ -1,1 +1,29 @@
-<p>data-table works!</p>
+<table>
+  <thead>
+    <tr>
+      @for (column of columns(); track column.key) {
+        <th>{{ column.label }}</th>
+      }
+
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (row of data(); track row["id"]) {
+      <tr>
+        @for (column of columns(); track column.key) {
+          <td>{{ row[column.key] }}</td>
+        }
+
+        <td>
+          <ng-content select="[table-actions]"></ng-content>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td [attr.colspan]="columns().length + 1">No records found.</td>
+      </tr>
+    }
+  </tbody>
+</table>

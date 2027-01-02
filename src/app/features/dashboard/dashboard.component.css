@@ -1,0 +1,317 @@
+/* ========================================
+   DASHBOARD MAIN LAYOUT
+======================================== */
+
+.dashboard {
+  min-height: 100vh;
+  padding: 30px;
+  background: #f1f5f9;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1e293b;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   STATISTICS CARDS
+======================================== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 25px 0;
+}
+
+.cards app-ui-card {
+  display: block;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cards app-ui-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+}
+
+.cards h3 {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.cards h2 {
+  margin: 16px 0 0;
+  font-size: 29px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+/* ========================================
+   PRODUCT LIST CARD
+======================================== */
+
+.dashboard > app-ui-card {
+  display: block;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.dashboard > app-ui-card [card-header] h2 {
+  margin: 0 0 20px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* ========================================
+   CATEGORY FILTER
+======================================== */
+
+.filter-section {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.filter-section app-ui-dropdown {
+  display: block;
+  width: 230px;
+}
+
+/* ========================================
+   DATA TABLE
+======================================== */
+
+.dashboard app-data-table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dashboard app-data-table table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.dashboard app-data-table th {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 15px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.dashboard app-data-table td {
+  padding: 14px 15px;
+  font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dashboard app-data-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.dashboard app-data-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* ========================================
+   TABLE ACTION BUTTON
+======================================== */
+
+.dashboard app-data-table td app-ui-button {
+  display: inline-block;
+}
+
+/* ========================================
+   PAGINATION
+======================================== */
+
+.pagination-section {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ========================================
+   SUCCESS ALERT
+======================================== */
+
+.dashboard app-ui-alert {
+  display: block;
+  margin: 15px 0;
+}
+
+/* ========================================
+   MODAL FORM
+======================================== */
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ========================================
+   MODAL FOOTER
+======================================== */
+
+.product-form [modal-footer] {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ========================================
+   ACCORDION
+======================================== */
+
+.dashboard app-ui-accordion {
+  display: block;
+  margin-bottom: 20px;
+}
+
+/* ========================================
+   TABS
+======================================== */
+
+.dashboard app-ui-tabs {
+  display: block;
+  margin-top: 20px;
+}
+
+/* ========================================
+   BUTTON INTERACTION
+======================================== */
+
+.dashboard app-ui-button {
+  cursor: pointer;
+}
+
+/* ========================================
+   RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 992px) {
+  .dashboard {
+    padding: 22px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* ========================================
+   RESPONSIVE - MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding: 14px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  .cards h2 {
+    font-size: 25px;
+  }
+
+  .dashboard > app-ui-card {
+    padding: 14px;
+  }
+
+  .filter-section {
+    justify-content: flex-start;
+  }
+
+  .filter-section app-ui-dropdown {
+    width: 100%;
+  }
+
+  .pagination-section {
+    justify-content: center;
+    overflow-x: auto;
+  }
+
+  .product-form [modal-footer] {
+    justify-content: stretch;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cards app-ui-card,
+  .dashboard app-data-table tbody tr {
+    transition: none;
+  }
+}

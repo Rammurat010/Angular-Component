@@ -1,1 +1,185 @@
-<p>dashboard works!</p>
+<div class="dashboard">
+  <!-- Page Header -->
+  <app-page-header
+    title="Product Management Dashboard"
+    subtitle="Manage your products from one place"
+  >
+    <app-ui-button (clicked)="showModal.set(true)"> Add Product </app-ui-button>
+  </app-page-header>
+
+  <!-- Success Alert -->
+  @if (successMessage()) {
+    <app-ui-alert type="success" (closed)="successMessage.set('')">
+      {{ successMessage() }}
+    </app-ui-alert>
+  }
+
+  <!-- Statistics Cards -->
+  <div class="cards">
+    <app-ui-card>
+      <div card-header>
+        <h3>Total Products</h3>
+      </div>
+
+      <h2>{{ products().length }}</h2>
+    </app-ui-card>
+
+    <app-ui-card>
+      <div card-header>
+        <h3>Total Quantity</h3>
+      </div>
+
+      <h2>{{ totalQuantity() }}</h2>
+    </app-ui-card>
+
+    <app-ui-card>
+      <div card-header>
+        <h3>Total Value</h3>
+      </div>
+
+      <h2>₹{{ totalValue() }}</h2>
+    </app-ui-card>
+  </div>
+
+  <!-- Product Table -->
+  <app-ui-card>
+    <div card-header>
+      <h2>Product List</h2>
+    </div>
+
+    <!-- Category Dropdown -->
+    <div class="filter-section">
+      <app-ui-dropdown
+        [options]="['All', 'Electronics', 'Furniture', 'Clothing']"
+        [value]="selectedCategory()"
+        (valueChange)="changeCategory($event)"
+      />
+    </div>
+
+    <!-- Data Table -->
+    <app-data-table [columns]="columns" [data]="paginatedProducts()">
+      <div table-actions>
+        <app-ui-button variant="danger" (clicked)="showConfirm.set(true)">
+          Delete
+        </app-ui-button>
+      </div>
+    </app-data-table>
+
+    <!-- Pagination -->
+    <div class="pagination-section">
+      <app-ui-pagination
+        [currentPage]="currentPage()"
+        [totalItems]="filteredProducts().length"
+        [pageSize]="5"
+        (pageChange)="currentPage.set($event)"
+      />
+    </div>
+  </app-ui-card>
+
+  <!-- Add Product Modal -->
+  <app-ui-modal
+    [open]="showModal()"
+    title="Add New Product"
+    width="500px"
+    (close)="showModal.set(false)"
+  >
+    <form class="product-form" (submit)="addProduct($event)">
+      <div class="form-group">
+        <label>Product Name</label>
+
+        <input
+          name="name"
+          type="text"
+          required
+          placeholder="Enter product name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+
+        <select name="category" required>
+          <option value="Electronics">Electronics</option>
+
+          <option value="Furniture">Furniture</option>
+
+          <option value="Clothing">Clothing</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Price</label>
+
+        <input
+          name="price"
+          type="number"
+          min="0.01"
+          step="0.01"
+          required
+          placeholder="Enter price"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Quantity</label>
+
+        <input
+          name="quantity"
+          type="number"
+          min="0"
+          required
+          placeholder="Enter quantity"
+        />
+      </div>
+
+      <!-- Modal Footer -->
+      <div modal-footer>
+        <app-ui-button type="submit" variant="success">
+          Save Product
+        </app-ui-button>
+
+        <app-ui-button variant="secondary" (clicked)="showModal.set(false)">
+          Cancel
+        </app-ui-button>
+      </div>
+    </form>
+  </app-ui-modal>
+
+  <!-- Confirmation Dialog -->
+  <app-confirm-dialog
+    [open]="showConfirm()"
+    title="Delete Product"
+    (confirmed)="deleteProduct()"
+    (cancel)="showConfirm.set(false)"
+  >
+    Are you sure you want to delete the selected product?
+  </app-confirm-dialog>
+
+  <!-- Accordion -->
+  <app-ui-accordion title="Dashboard Information">
+    <p>This dashboard uses reusable Angular components.</p>
+
+    <p>Each component can be reused in different feature modules.</p>
+  </app-ui-accordion>
+
+  <!-- Tabs -->
+  <app-ui-tabs>
+    <div tab-overview>
+      <h3>Overview</h3>
+
+      <p>Welcome to your product dashboard.</p>
+    </div>
+
+    <div tab-details>
+      <h3>Product Details</h3>
+
+      <p>Total products: {{ products().length }}</p>
+    </div>
+
+    <div tab-settings>
+      <h3>Settings</h3>
+
+      <p>Dashboard configuration.</p>
+    </div>
+  </app-ui-tabs>
+</div>

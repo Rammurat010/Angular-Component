@@ -5,6 +5,6 @@ import { DashboardComponent } from './features/dashboard/dashboard.component';
   selector: 'app-root',
   standalone: true,
   imports: [DashboardComponent],
-  template: ` <app-dashboard /> `,
+  template: `<app-dashboard />`,
 })
-export class App {}
+export class AppComponent {}

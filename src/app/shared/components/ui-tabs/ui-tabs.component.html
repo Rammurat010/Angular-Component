@@ -1,16 +1,43 @@
-<app-ui-tabs>
-  <div tab-overview>
-    <h3>Dashboard Overview</h3>
-    <p>Welcome to the dashboard.</p>
+<div class="tabs">
+  <div class="tab-buttons">
+    <button
+      type="button"
+      (click)="changeTab(0)"
+      [class.active]="activeTab() === 0"
+    >
+      Overview
+    </button>
+
+    <button
+      type="button"
+      (click)="changeTab(1)"
+      [class.active]="activeTab() === 1"
+    >
+      Details
+    </button>
+
+    <button
+      type="button"
+      (click)="changeTab(2)"
+      [class.active]="activeTab() === 2"
+    >
+      Settings
+    </button>
   </div>
 
-  <div tab-details>
-    <h3>Product Details</h3>
-    <p>Product information goes here.</p>
-  </div>
+  <div class="tab-content">
+    @switch (activeTab()) {
+      @case (0) {
+        <ng-content select="[tab-overview]"></ng-content>
+      }
 
-  <div tab-settings>
-    <h3>Settings</h3>
-    <p>Manage your settings here.</p>
+      @case (1) {
+        <ng-content select="[tab-details]"></ng-content>
+      }
+
+      @case (2) {
+        <ng-content select="[tab-settings]"></ng-content>
+      }
+    }
   </div>
-</app-ui-tabs>
+</div>

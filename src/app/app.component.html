@@ -1,0 +1,10 @@
+<button (click)="showConfirm.set(true)">Delete Product</button>
+
+<app-confirm-dialog
+  [open]="showConfirm()"
+  title="Delete Product"
+  (confirmed)="deleteProduct()"
+  (cancel)="showConfirm.set(false)"
+>
+  Are you sure you want to delete this product?
+</app-confirm-dialog>

@@ -1,5 +1,9 @@
-<app-ui-dropdown
-  [options]="['Electronics', 'Furniture', 'Clothing']"
-  [value]="selectedCategory()"
-  (valueChange)="selectedCategory.set($event)"
-/>
+<select [value]="value()" (change)="selectOption($event)">
+  <option value="">Select Option</option>
+
+  @for (option of options(); track option) {
+    <option [value]="option">
+      {{ option }}
+    </option>
+  }
+</select>

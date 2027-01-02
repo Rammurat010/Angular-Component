@@ -1,5 +1,20 @@
-<app-ui-accordion title="Employee Information">
-  <p>Name: Rahul</p>
-  <p>Department: IT</p>
-  <p>Salary: ₹50,000</p>
-</app-ui-accordion>
+<div class="accordion">
+  <button
+    class="heading"
+    type="button"
+    (click)="toggle()"
+    [attr.aria-expanded]="expanded()"
+  >
+    {{ title() }}
+
+    <span>
+      {{ expanded() ? "−" : "+" }}
+    </span>
+  </button>
+
+  @if (expanded()) {
+    <div class="content">
+      <ng-content></ng-content>
+    </div>
+  }
+</div>
